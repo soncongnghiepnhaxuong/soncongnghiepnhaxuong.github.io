@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EpoxyPro — Thi Công Sơn Epoxy Nền Nhà Xưởng Chuyên Nghiệp</title>
+  <meta name="description" content="Thi công sơn epoxy nền nhà xưởng, bãi xe, phòng sạch. Bảo hành đến 5 năm, chống thấm, chống mài mòn, kháng hóa chất. Báo giá miễn phí trong 24h." />
+  <style>
+    :root {
+      --primary: #0b5cff;
+      --primary-dark: #0842b8;
+      --accent: #00c9a7;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --bg: #ffffff;
+      --bg-soft: #f4f7fb;
+      --border: #e2e8f0;
+      --shadow: 0 10px 40px rgba(15, 23, 42, .08);
+      --radius: 16px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 26px; border-radius: 999px; font-weight: 700;
+      font-size: 16px; cursor: pointer; border: none; transition: .25s;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 8px 24px rgba(11,92,255,.35); }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.6); }
+    .btn-outline:hover { background: rgba(255,255,255,.15); }
+    .section { padding: 84px 0; }
+    .section-soft { background: var(--bg-soft); }
+    .eyebrow { color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 14px; }
+    .section-title { font-size: clamp(28px, 4vw, 42px); font-weight: 800; margin: 8px 0 14px; line-height: 1.2; }
+    .section-lead { color: var(--muted); font-size: 18px; max-width: 640px; }
+    .center { text-align: center; }
+    .center .section-lead { margin: 0 auto; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.9); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-weight: 800; font-size: 22px; letter-spacing: -.5px; }
+    .logo span { color: var(--primary); }
+    .nav-links { display: flex; gap: 30px; }
+    .nav-links a { font-weight: 600; color: var(--muted); transition: .2s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta { display: flex; align-items: center; gap: 16px; }
+    .nav-phone { font-weight: 800; color: var(--primary); }
+    .burger { display: none; font-size: 26px; background: none; border: none; cursor: pointer; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b1e5b 0%, #0b5cff 55%, #00c9a7 130%);
+      color: #fff; position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(255,255,255,.12), transparent 40%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center; padding: 80px 0; position: relative; z-index: 2; }
+    .hero h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; line-height: 1.12; letter-spacing: -1px; }
+    .hero h1 em { color: #ffd84d; font-style: normal; }
+    .hero p { font-size: 19px; margin: 22px 0 32px; color: rgba(255,255,255,.9); max-width: 540px; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-badges { display: flex; gap: 26px; margin-top: 38px; flex-wrap: wrap; }
+    .hero-badge b { display: block; font-size: 30px; font-weight: 800; }
+    .hero-badge span { font-size: 14px; color: rgba(255,255,255,.8); }
+    .hero-card {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+      border-radius: 20px; padding: 30px; backdrop-filter: blur(6px);
+    }
+    .hero-card h3 { font-size: 22px; margin-bottom: 6px; }
+    .hero-card p { font-size: 15px; margin: 0 0 20px; }
+    .form-row { margin-bottom: 14px; }
+    .form-row input, .form-row select, .form-row textarea {
+      width: 100%; padding: 13px 16px; border-radius: 10px; border: none;
+      font-size: 15px; font-family: inherit; color: var(--ink);
+    }
+    .form-row textarea { resize: vertical; min-height: 70px; }
+    .hero-card .btn-primary { width: 100%; justify-content: center; background: #ffd84d; color: #0b1e5b; box-shadow: none; }
+    .hero-card .btn-primary:hover { background: #ffcf1a; }
+    .hero-note { font-size: 12px; text-align: center; margin-top: 10px; color: rgba(255,255,255,.75); }
+
+    /* Trust bar */
+    .trust { background: var(--bg-soft); padding: 26px 0; border-bottom: 1px solid var(--border); }
+    .trust-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .trust-inner span { color: var(--muted); font-weight: 700; font-size: 15px; }
+
+    /* Cards grid */
+    .grid { display: grid; gap: 26px; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 30px; transition: .25s; box-shadow: var(--shadow);
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--primary); }
+    .card .icon {
+      width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; font-size: 26px; margin-bottom: 18px;
+    }
+    .card h3 { font-size: 20px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 15.5px; }
+
+    /* Services */
+    .service-card { padding: 0; overflow: hidden; }
+    .service-head { padding: 28px 28px 0; }
+    .service-price { font-size: 26px; font-weight: 800; color: var(--primary); margin-top: 6px; }
+    .service-price small { font-size: 15px; color: var(--muted); font-weight: 600; }
+    .service-list { list-style: none; padding: 20px 28px 28px; }
+    .service-list li { padding: 8px 0 8px 28px; position: relative; color: #334155; font-size: 15px; border-bottom: 1px dashed var(--border); }
+    .service-list li:last-child { border: none; }
+    .service-list li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+
+    /* Process */
+    .steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+    .step { position: relative; padding-top: 20px; }
+    .step .num {
+      width: 48px; height: 48px; border-radius: 50%; background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 20px; margin-bottom: 16px;
+    }
+    .step h4 { font-size: 18px; margin-bottom: 6px; }
+    .step p { color: var(--muted); font-size: 15px; }
+
+    /* Why choose / split */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .feature-item { display: flex; gap: 16px; margin-bottom: 26px; }
+    .feature-item .fi-icon { flex: none; width: 46px; height: 46px; border-radius: 12px; background: #e8f0ff; color: var(--primary); display: grid; place-items: center; font-size: 22px; }
+    .feature-item h4 { font-size: 18px; margin-bottom: 4px; }
+    .feature-item p { color: var(--muted); font-size: 15px; }
+    .media-box {
+      border-radius: 20px; min-height: 420px;
+      background: linear-gradient(135deg, #0b5cff22, #00c9a733),
+                  repeating-linear-gradient(45deg, #eef4ff 0 22px, #e4edff 22px 44px);
+      border: 1px solid var(--border); display: grid; place-items: center; text-align: center; color: var(--muted); padding: 30px;
+    }
+    .media-box .mb-emoji { font-size: 64px; margin-bottom: 10px; }
+
+    /* Testimonials */
+    .quote { font-size: 15.5px; color: #334155; font-style: italic; margin-bottom: 18px; }
+    .who { display: flex; align-items: center; gap: 12px; }
+    .who .avatar { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg,var(--primary),var(--accent)); color:#fff; display:grid; place-items:center; font-weight:800; }
+    .who b { display: block; }
+    .who span { color: var(--muted); font-size: 14px; }
+    .stars { color: #ffb400; margin-bottom: 12px; letter-spacing: 2px; }
+
+    /* CTA band */
+    .cta-band { background: linear-gradient(135deg, #0b1e5b, #0b5cff); color: #fff; border-radius: 24px; padding: 54px; text-align: center; }
+    .cta-band h2 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 800; margin-bottom: 12px; }
+    .cta-band p { color: rgba(255,255,255,.85); font-size: 18px; margin-bottom: 26px; }
+    .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* FAQ */
+    .faq-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 14px; overflow: hidden; }
+    .faq-q { padding: 20px 24px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .faq-q::after { content: "+"; font-size: 24px; color: var(--primary); transition: .2s; }
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+    .faq-a { padding: 0 24px; max-height: 0; overflow: hidden; transition: .3s; color: var(--muted); }
+    .faq-item.open .faq-a { padding: 0 24px 22px; max-height: 300px; }
+
+    /* Footer */
+    footer { background: #0b1330; color: #cbd5e1; padding: 60px 0 30px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 40px; margin-bottom: 40px; }
+    footer h4 { color: #fff; margin-bottom: 16px; font-size: 17px; }
+    footer a, footer p { color: #94a3b8; font-size: 15px; margin-bottom: 8px; }
+    footer a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid #1e293b; padding-top: 22px; text-align: center; color: #64748b; font-size: 14px; }
+
+    /* Floating buttons */
+    .float { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 60; }
+    .float a { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 26px; box-shadow: 0 8px 20px rgba(0,0,0,.25); animation: pulse 2s infinite; }
+    .float .call { background: #22c55e; }
+    .float .zalo { background: #0068ff; font-size: 15px; font-weight: 800; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+    @media (max-width: 900px) {
+      .hero-grid, .split { grid-template-columns: 1fr; }
+      .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .burger { display: block; }
+      .cta-band { padding: 40px 24px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .grid-3, .grid-4, .grid-2, .steps, .footer-grid { grid-template-columns: 1fr; }
+      .section { padding: 56px 0; }
+      .nav-phone { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="logo">Epoxy<span>Pro</span></div>
+      <nav class="nav-links">
+        <a href="#dichvu">Dịch vụ</a>
+        <a href="#uudiem">Ưu điểm</a>
+        <a href="#quytrinh">Quy trình</a>
+        <a href="#baogia">Bảng giá</a>
+        <a href="#faq">Hỏi đáp</a>
+      </nav>
+      <div class="nav-cta">
+        <span class="nav-phone">☎ 0900 123 456</span>
+        <a href="#lienhe" class="btn btn-primary">Nhận báo giá</a>
+      </div>
+      <button class="burger" onclick="document.querySelector('.nav-links').style.display='flex'">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow" style="color:#ffd84d">Thi công sơn epoxy chuyên nghiệp</span>
+        <h1>Nền Nhà Xưởng <em>Bền Đẹp</em> Chuẩn Công Nghiệp</h1>
+        <p>Sơn epoxy chống thấm, chống mài mòn, kháng hóa chất — mặt sàn sáng bóng, dễ vệ sinh, chịu tải xe nâng. Bảo hành lên đến 5 năm.</p>
+        <div class="hero-actions">
+          <a href="#lienhe" class="btn btn-primary">Báo giá miễn phí trong 24h</a>
+          <a href="#quytrinh" class="btn btn-outline">Xem quy trình →</a>
+        </div>
+        <div class="hero-badges">
+          <div class="hero-badge"><b>1.500+</b><span>Công trình hoàn thành</span></div>
+          <div class="hero-badge"><b>5 năm</b><span>Bảo hành tối đa</span></div>
+          <div class="hero-badge"><b>12+</b><span>Năm kinh nghiệm</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Nhận tư vấn & báo giá</h3>
+        <p>Điền thông tin — kỹ thuật gọi lại tư vấn miễn phí.</p>
+        <form onsubmit="return submitForm(event)">
+          <div class="form-row"><input type="text" name="name" placeholder="Họ và tên" required /></div>
+          <div class="form-row"><input type="tel" name="phone" placeholder="Số điện thoại" required /></div>
+          <div class="form-row">
+            <select name="type">
+              <option value="">Loại công trình</option>
+              <option>Nhà xưởng / nhà máy</option>
+              <option>Tầng hầm / bãi đỗ xe</option>
+              <option>Kho hàng / logistics</option>
+              <option>Phòng sạch / y tế</option>
+              <option>Showroom / thương mại</option>
+            </select>
+          </div>
+          <div class="form-row"><input type="text" name="area" placeholder="Diện tích (m²)" /></div>
+          <button type="submit" class="btn btn-primary">Gửi yêu cầu báo giá</button>
+        </form>
+        <div class="hero-note">🔒 Thông tin của bạn được bảo mật tuyệt đối.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust bar -->
+  <div class="trust">
+    <div class="container trust-inner">
+      <span>✅ Vật tư chính hãng KCC · Jotun · Chokwang</span>
+      <span>✅ Đội thi công tay nghề cao</span>
+      <span>✅ Cam kết đúng tiến độ</span>
+      <span>✅ Hợp đồng &amp; bảo hành rõ ràng</span>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section class="section" id="dichvu">
+    <div class="container center" style="margin-bottom:50px">
+      <span class="eyebrow">Dịch vụ của chúng tôi</span>
+      <h2 class="section-title">Giải pháp sơn epoxy cho mọi công trình</h2>
+      <p class="section-lead">Từ nhà xưởng, tầng hầm đến phòng sạch — chúng tôi có giải pháp phù hợp cho từng nhu cầu và ngân sách.</p>
+    </div>
+    <div class="container grid grid-3">
+      <div class="card">
+        <div class="icon">🏭</div>
+        <h3>Epoxy hệ lăn</h3>
+        <p>Phù hợp nhà xưởng tải trọng vừa, kho hàng. Bề mặt mịn, chống bụi, thi công nhanh, chi phí tối ưu.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🛢️</div>
+        <h3>Epoxy tự san phẳng</h3>
+        <p>Độ dày 1–3mm, chịu tải nặng, chống mài mòn cực tốt. Lý tưởng cho nhà máy, xưởng cơ khí.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🚗</div>
+        <h3>Epoxy tầng hầm / bãi xe</h3>
+        <p>Chống trơn trượt, kẻ vạch phân làn, sơn phản quang. An toàn cho khu vực xe cộ di chuyển.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🧪</div>
+        <h3>Epoxy kháng hóa chất</h3>
+        <p>Chịu axit, dung môi cho nhà máy hóa chất, pin, dệt nhuộm, xử lý nước thải.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🏥</div>
+        <h3>Epoxy phòng sạch</h3>
+        <p>Kháng khuẩn, vô trùng cho bệnh viện, phòng thí nghiệm, nhà máy thực phẩm & dược.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🛡️</div>
+        <h3>Sơn chống thấm & sửa chữa</h3>
+        <p>Chống thấm sàn, xử lý nứt, mài sàn bê tông, phục hồi nền cũ xuống cấp.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose -->
+  <section class="section section-soft" id="uudiem">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Vì sao chọn EpoxyPro</span>
+        <h2 class="section-title">Chất lượng công nghiệp, cam kết bằng hợp đồng</h2>
+        <div class="feature-item">
+          <div class="fi-icon">💎</div>
+          <div><h4>Vật tư chính hãng</h4><p>100% sơn epoxy nhập khẩu KCC, Jotun, Chokwang — có CO/CQ đầy đủ.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="fi-icon">👷</div>
+          <div><h4>Đội thi công lành nghề</h4><p>Kỹ thuật viên được đào tạo bài bản, tuân thủ đúng quy chuẩn từng lớp sơn.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="fi-icon">📅</div>
+          <div><h4>Đúng tiến độ cam kết</h4><p>Lên kế hoạch chi tiết, thi công cả ngoài giờ để không ảnh hưởng sản xuất.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="fi-icon">🛠️</div>
+          <div><h4>Bảo hành đến 5 năm</h4><p>Chế độ bảo hành, bảo trì rõ ràng bằng văn bản — hỗ trợ nhanh khi cần.</p></div>
+        </div>
+      </div>
+      <div class="media-box">
+        <div>
+          <div class="mb-emoji">🏗️</div>
+          <b style="color:var(--ink);font-size:18px">Hình ảnh công trình thực tế</b>
+          <p>Thay khối này bằng ảnh/video công trình sơn epoxy của bạn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section" id="quytrinh">
+    <div class="container center" style="margin-bottom:50px">
+      <span class="eyebrow">Quy trình thi công</span>
+      <h2 class="section-title">6 bước chuẩn kỹ thuật</h2>
+      <p class="section-lead">Quy trình khép kín đảm bảo độ bám dính và tuổi thọ tối đa cho mặt sàn.</p>
+    </div>
+    <div class="container steps">
+      <div class="step"><div class="num">1</div><h4>Khảo sát & tư vấn</h4><p>Đo đạc, đánh giá hiện trạng nền, tư vấn giải pháp phù hợp.</p></div>
+      <div class="step"><div class="num">2</div><h4>Xử lý bề mặt</h4><p>Mài sàn, hút bụi, xử lý nứt và độ ẩm bê tông.</p></div>
+      <div class="step"><div class="num">3</div><h4>Sơn lót</h4><p>Thẩm thấu tạo liên kết chắc chắn giữa bê tông và lớp epoxy.</p></div>
+      <div class="step"><div class="num">4</div><h4>Sơn phủ epoxy</h4><p>Thi công lớp phủ theo đúng độ dày & định mức thiết kế.</p></div>
+      <div class="step"><div class="num">5</div><h4>Hoàn thiện</h4><p>Kẻ vạch, đánh bóng, kiểm tra chất lượng bề mặt.</p></div>
+      <div class="step"><div class="num">6</div><h4>Nghiệm thu & bảo hành</h4><p>Bàn giao, xuất hồ sơ và cấp phiếu bảo hành.</p></div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section section-soft" id="baogia">
+    <div class="container center" style="margin-bottom:50px">
+      <span class="eyebrow">Bảng giá tham khảo</span>
+      <h2 class="section-title">Chi phí thi công minh bạch</h2>
+      <p class="section-lead">Giá phụ thuộc diện tích, hiện trạng nền và hệ sơn. Liên hệ để nhận báo giá chính xác.</p>
+    </div>
+    <div class="container grid grid-3">
+      <div class="card service-card">
+        <div class="service-head">
+          <h3>Hệ lăn cơ bản</h3>
+          <div class="service-price">55.000đ<small>/m²</small></div>
+        </div>
+        <ul class="service-list">
+          <li>Phù hợp kho, xưởng tải nhẹ</li>
+          <li>Sơn lót + 2 lớp phủ</li>
+          <li>Chống bụi, dễ vệ sinh</li>
+          <li>Bảo hành 12 tháng</li>
+        </ul>
+      </div>
+      <div class="card service-card" style="border-color:var(--primary);border-width:2px">
+        <div class="service-head">
+          <span class="eyebrow">Phổ biến nhất</span>
+          <h3>Tự san phẳng 1–2mm</h3>
+          <div class="service-price">210.000đ<small>/m²</small></div>
+        </div>
+        <ul class="service-list">
+          <li>Chịu tải nặng, xe nâng</li>
+          <li>Bề mặt bóng gương liền mạch</li>
+          <li>Chống mài mòn cao</li>
+          <li>Bảo hành đến 3 năm</li>
+        </ul>
+      </div>
+      <div class="card service-card">
+        <div class="service-head">
+          <h3>Chuyên dụng</h3>
+          <div class="service-price">Liên hệ</div>
+        </div>
+        <ul class="service-list">
+          <li>Kháng hóa chất / phòng sạch</li>
+          <li>Chống tĩnh điện ESD</li>
+          <li>Giải pháp thiết kế riêng</li>
+          <li>Bảo hành đến 5 năm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container center" style="margin-top:36px">
+      <a href="#lienhe" class="btn btn-primary">Nhận báo giá chi tiết cho công trình của bạn</a>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="container center" style="margin-bottom:50px">
+      <span class="eyebrow">Khách hàng nói gì</span>
+      <h2 class="section-title">Được tin tưởng bởi hàng nghìn doanh nghiệp</h2>
+    </div>
+    <div class="container grid grid-3">
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Thi công 3.000m² nhà xưởng trong 5 ngày, đúng tiến độ. Mặt sàn bóng đẹp, đến giờ vẫn như mới."</p>
+        <div class="who"><div class="avatar">TH</div><div><b>Anh Trung Hiếu</b><span>Nhà máy dệt may, Bình Dương</span></div></div>
+      </div>
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Tư vấn nhiệt tình, báo giá rõ ràng không phát sinh. Tầng hầm chống trơn rất an toàn."</p>
+        <div class="who"><div class="avatar">NL</div><div><b>Chị Ngọc Lan</b><span>BQL tòa nhà, TP.HCM</span></div></div>
+      </div>
+      <div class="card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Sàn phòng sạch đạt chuẩn nghiệm thu ngay lần đầu. Đội ngũ chuyên nghiệp, sạch sẽ."</p>
+        <div class="who"><div class="avatar">MK</div><div><b>Anh Minh Khôi</b><span>Nhà máy dược, Long An</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <h2>Sẵn sàng nâng cấp mặt sàn của bạn?</h2>
+        <p>Nhận khảo sát & báo giá miễn phí trong vòng 24 giờ. Không phát sinh chi phí ẩn.</p>
+        <div class="cta-actions">
+          <a href="tel:0900123456" class="btn btn-primary" style="background:#ffd84d;color:#0b1e5b">☎ Gọi ngay 0900 123 456</a>
+          <a href="#lienhe" class="btn btn-outline">Để lại thông tin</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-soft" id="faq">
+    <div class="container center" style="margin-bottom:40px">
+      <span class="eyebrow">Hỏi đáp</span>
+      <h2 class="section-title">Câu hỏi thường gặp</h2>
+    </div>
+    <div class="container" style="max-width:760px;margin:0 auto">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Sơn epoxy có bền không, tuổi thọ bao lâu?</div>
+        <div class="faq-a">Nếu thi công đúng quy trình và bảo trì tốt, sàn epoxy có tuổi thọ 5–10 năm, chịu tải trọng và mài mòn tốt trong môi trường công nghiệp.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Thi công mất bao lâu, có phải dừng sản xuất không?</div>
+        <div class="faq-a">Tùy diện tích, thường 2–7 ngày. Chúng tôi có thể thi công theo khu vực hoặc ngoài giờ để hạn chế tối đa ảnh hưởng đến hoạt động của bạn.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Nền bê tông cũ, ẩm có sơn epoxy được không?</div>
+        <div class="faq-a">Được. Chúng tôi sẽ xử lý độ ẩm, mài và trám vá bề mặt trước khi thi công. Với nền quá ẩm sẽ tư vấn hệ sơn gốc phù hợp.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Chi phí được tính như thế nào?</div>
+        <div class="faq-a">Chi phí tính theo m², phụ thuộc hệ sơn, độ dày, hiện trạng nền và khối lượng xử lý bề mặt. Báo giá luôn được lập chi tiết, minh bạch trước khi ký hợp đồng.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="lienhe">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Liên hệ</span>
+        <h2 class="section-title">Nhận báo giá miễn phí ngay hôm nay</h2>
+        <p class="section-lead" style="margin-bottom:24px">Để lại thông tin, đội ngũ kỹ thuật sẽ liên hệ tư vấn và khảo sát công trình miễn phí.</p>
+        <div class="feature-item"><div class="fi-icon">☎</div><div><h4>Hotline</h4><p>0900 123 456 (8:00 – 20:00, cả CN)</p></div></div>
+        <div class="feature-item"><div class="fi-icon">✉</div><div><h4>Email</h4><p>baogia@epoxypro.vn</p></div></div>
+        <div class="feature-item"><div class="fi-icon">📍</div><div><h4>Văn phòng</h4><p>KCN Sóng Thần, Dĩ An, Bình Dương</p></div></div>
+      </div>
+      <div class="card" style="box-shadow:var(--shadow)">
+        <h3 style="font-size:22px;margin-bottom:16px">Gửi yêu cầu báo giá</h3>
+        <form onsubmit="return submitForm(event)">
+          <div class="form-row"><input type="text" name="name" placeholder="Họ và tên *" required /></div>
+          <div class="form-row"><input type="tel" name="phone" placeholder="Số điện thoại *" required /></div>
+          <div class="form-row"><input type="email" name="email" placeholder="Email" /></div>
+          <div class="form-row">
+            <select name="type">
+              <option value="">Loại công trình</option>
+              <option>Nhà xưởng / nhà máy</option>
+              <option>Tầng hầm / bãi đỗ xe</option>
+              <option>Kho hàng / logistics</option>
+              <option>Phòng sạch / y tế</option>
+              <option>Showroom / thương mại</option>
+            </select>
+          </div>
+          <div class="form-row"><textarea name="note" placeholder="Diện tích & yêu cầu khác..."></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Gửi yêu cầu</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="color:#fff;margin-bottom:14px">Epoxy<span>Pro</span></div>
+          <p>Chuyên thi công sơn epoxy nền nhà xưởng, tầng hầm, phòng sạch trên toàn quốc. Chất lượng công nghiệp, bảo hành dài hạn.</p>
+        </div>
+        <div>
+          <h4>Dịch vụ</h4>
+          <p><a href="#dichvu">Epoxy hệ lăn</a></p>
+          <p><a href="#dichvu">Epoxy tự san phẳng</a></p>
+          <p><a href="#dichvu">Epoxy tầng hầm</a></p>
+          <p><a href="#dichvu">Epoxy phòng sạch</a></p>
+        </div>
+        <div>
+          <h4>Công ty</h4>
+          <p><a href="#uudiem">Về chúng tôi</a></p>
+          <p><a href="#quytrinh">Quy trình</a></p>
+          <p><a href="#baogia">Bảng giá</a></p>
+          <p><a href="#faq">Hỏi đáp</a></p>
+        </div>
+        <div>
+          <h4>Liên hệ</h4>
+          <p>☎ 0900 123 456</p>
+          <p>✉ baogia@epoxypro.vn</p>
+          <p>📍 KCN Sóng Thần, Bình Dương</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 EpoxyPro. Bảo lưu mọi quyền. | Thiết kế landing page mẫu.</div>
+    </div>
+  </footer>
+
+  <!-- Floating buttons -->
+  <div class="float">
+    <a href="tel:0900123456" class="call" title="Gọi ngay">☎</a>
+    <a href="https://zalo.me" target="_blank" rel="noopener" class="zalo" title="Chat Zalo">Zalo</a>
+  </div>
+
+  <script>
+    // ==== DÁN URL WEB APP CỦA GOOGLE APPS SCRIPT VÀO ĐÂY ====
+    // Ví dụ: https://script.google.com/macros/s/AKfycb.../exec
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxLYZIvaAdR8XKo7UUHsyIKgKBgluc0NlmWQ8kp0Jsx6ShKRh54FCfWyb5JLW9pvgk2/exec';
+
+    function toggleFaq(el) {
+      el.parentElement.classList.toggle('open');
+    }
+
+    async function submitForm(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      const oldText = btn.textContent;
+
+      // Gom dữ liệu form + đánh dấu nguồn
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.source = window.location.pathname || 'Landing Page';
+
+      // Chưa cấu hình endpoint -> chạy chế độ demo
+      if (!SCRIPT_URL) {
+        alert('Cảm ơn bạn! Yêu cầu đã được ghi nhận.\n\n(Chưa cấu hình SCRIPT_URL — hãy dán URL Google Apps Script để lưu vào Google Sheet.)');
+        form.reset();
+        return false;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Đang gửi...';
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors', // Apps Script không trả CORS header -> dùng no-cors
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: new URLSearchParams(data).toString()
+        });
+        alert('✅ Cảm ơn bạn! Yêu cầu đã được gửi. Chúng tôi sẽ liên hệ trong thời gian sớm nhất.');
+        form.reset();
+      } catch (err) {
+        alert('⚠️ Gửi không thành công. Vui lòng gọi hotline 0900 123 456 để được hỗ trợ ngay.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
+      return false;
+    }
+  </script>
+</body>
+</html>
